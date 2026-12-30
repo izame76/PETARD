@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pétard Ingrid</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <button id="settingsBtn" class="settings-btn">⚙️</button>
+        <h1>PÉTARD INGRID</h1>
+    </header>
+
+    <main>
+        <div id="folders" class="folders"></div>
+
+        <div id="folderContent" class="folder-content">
+            <div class="folder-actions">
+                <button id="backBtn">←</button>
+                <button id="deleteModeBtn"> 🗑 </button>
+                <button id="sortBtn">↓</button>
+            </div>
+            <h2 id="folderTitle"></h2>
+            <div id="folderEntries" class="entries"></div>
+        </div>
+    </main>
+
+    <!-- Bouton + -->
+    <button id="addBtn" class="add-btn">+</button>
+
+    <!-- Panel paramètres -->
+    <div id="settingsPanel" class="settings-panel">
+        <div class="panel-header">
+            <h2>Paramètres</h2>
+            <button id="closeSettingsBtn">×</button>
+        </div>
+
+        <div class="settings-content">
+            <button id="exportBtn" class="settings-action">
+                💾 Exporter JSON
+            </button>
+
+            <label for="importFile" class="settings-action import-label">
+                📂 Importer JSON
+            </label>
+            <input type="file" id="importFile" accept=".json,application/json" hidden>
+        </div>
+
+        <h3 class="settings-subtitle">Gérer les personnes</h3>
+        <div class="add-person">
+            <input
+                type="text"
+                id="newPersonInput"
+                placeholder="Nom de la personne..."
+            >
+            <button id="addPersonBtn">Ajouter</button>
+        </div>
+        <div id="managedPeople" class="managed-people"></div>
+
+        <h3 class="settings-subtitle">Emoji du dossier général</h3>
+        <div class="add-person">
+            <input
+                type="text"
+                id="totalFolderEmoji"
+                placeholder="Emoji du dossier général"
+                maxlength="8"
+            >
+            <button id="saveTotalEmojiBtn">Valider</button>
+        </div>
+
+        <h3 class="settings-subtitle">Emoji du dossier Autres</h3>
+        <div class="add-person">
+            <input
+                type="text"
+                id="otherFolderEmoji"
+                placeholder="Emoji du dossier Autres"
+                maxlength="8"
+            >
+            <button id="saveOtherEmojiBtn">Valider</button>
+        </div>
+    </div>
+
+    <!-- Panel ajout -->
+    <div id="panel" class="panel">
+        <div class="panel-header">
+            <h2>Ajouter une phrase</h2>
+            <button id="closeBtn">×</button>
+        </div>
+
+        <form id="memoryForm">
+
+            <label>Nom de la personne</label>
+            <div id="personButtons" class="person-buttons"></div>
+            <input
+                type="text"
+                id="person"
+                placeholder="Ou écrire un autre nom..."
+                required
+            >
+
+            <label>Phrase</label>
+            <textarea
+                id="phrase"
+                placeholder="Écris une phrase..."
+                required
+            ></textarea>
+
+            <label>Date et heure (facultatif)</label>
+            <input type="datetime-local" id="date">
+
+            <button type="submit" class="save-btn">
+                Enregistrer
+            </button>
+        </form>
+    </div>
+
+    <div id="overlay" class="overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
