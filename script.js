@@ -279,12 +279,11 @@ backBtn.addEventListener("click", () => {
 
 // Sauvegarder
 function saveMemories() {
-    localStorage.setItem(
-        "memories",
-        JSON.stringify(memories)
-    );
+    localStorage.setItem("memories", JSON.stringify(memories));
 
     displayMemories();
+
+    syncToGitHub();
 }
 
 displayMemories();
@@ -382,3 +381,82 @@ document.getElementById("importFile").addEventListener("change", (event) => {
 
     reader.readAsText(file);
 });
+
+
+const SYNC_URL = "https://petard-sync.kyjyoulmg.workers.dev/memories";
+
+let syncPassword = null;
+
+// Charger les souvenirs depuis GitHub
+async function loadFromGitHub() {
+    try {
+        const response = await fetch(SYNC_URL, {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("Erreur de chargement");
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data.memories)) {
+            throw new Error("Fichier JSON invalide");
+        }
+
+        memories = data.memories;
+
+        localStorage.setItem("memories", JSON.stringify(memories));
+
+        displayMemories();
+
+        console.log("Souvenirs chargés depuis GitHub !");
+    } catch (error) {
+        console.error("Chargement GitHub impossible :", error);
+        console.log("Utilisation des souvenirs locaux.");
+    }
+}
+
+// Sauvegarder les souvenirs sur GitHub
+async function syncToGitHub() {
+    if (syncPassword === null) {
+        syncPassword = prompt("Mot de passe de synchronisation :");
+
+        if (!syncPassword) {
+            syncPassword = null;
+            return;
+        }
+    }
+
+    try {
+        const response = await fetch(SYNC_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + syncPassword
+            },
+            body: JSON.stringify({
+                memories: memories
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            if (response.status === 401) {
+                syncPassword = null;
+            }
+
+            throw new Error(result.error || "Erreur de sauvegarde");
+        }
+
+        console.log("Sauvegarde GitHub réussie !");
+    } catch (error) {
+        console.error("Erreur de synchronisation :", error);
+        alert("La sauvegarde GitHub a échoué : " + error.message);
+    }
+}
+
+// Chargement au démarrage
+loadFromGitHub();
+
