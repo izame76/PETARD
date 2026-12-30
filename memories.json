@@ -1,3 +1,65 @@
 {
-  "memories": []
+  "memories": [
+    {
+      "person": "Esteban",
+      "phrase": "deten",
+      "date": "2026-12-26T00:00"
+    },
+    {
+      "person": "Anaīs",
+      "phrase": "u.a.x",
+      "date": "2026-12-30T03:20"
+    },
+    {
+      "person": "Charlie",
+      "phrase": "auix.aux",
+      "date": "2026-12-30T03:20"
+    },
+    {
+      "person": "Lily",
+      "phrase": "axa",
+      "date": "2026-12-30T03:20"
+    },
+    {
+      "person": "Charlie",
+      "phrase": "uie",
+      "date": "2026-12-30T03:48"
+    },
+    {
+      "person": "Esteban",
+      "phrase": "uie",
+      "date": "2026-12-30T03:49"
+    },
+    {
+      "person": "Lily",
+      "phrase": "i.p.p",
+      "date": "2026-12-30T03:50"
+    },
+    {
+      "person": "Stella",
+      "phrase": "pepiuxui",
+      "date": "2026-12-30T03:50"
+    },
+    {
+      "person": "Lily",
+      "phrase": "upàie",
+      "date": "2026-04-01T03:50"
+    },
+    {
+      "person": "Esteban",
+      "phrase": "aui.xYXyua.ua.",
+      "date": ""
+    },
+    {
+      "person": "Charlie",
+      "phrase": "uaku' u'ekapka kpaéa,au..a",
+      "date": ""
+    },
+    {
+      "person": "Charlie",
+      "phrase": "oqea'ê,xykcuk,a",
+      "date": "2026-12-30T15:29"
+    }
+  ],
+  "dateSauvegarde": "2026-12-30T14:34:12.511Z"
 }
