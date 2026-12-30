@@ -335,7 +335,7 @@ textarea {
     min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 10px 5px 250px;
+    padding: 10px 5px 300px !important;
     box-sizing: border-box;
 }
 
@@ -386,15 +386,6 @@ main {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-}
-
-/* Liste des dossiers */
-.folders {
-    flex: 1;
-    overflow-y: auto;
-    overflow-x: hidden;
-    align-content: start;
-    padding: 20px 30px;
 }
 
 /* Contenu d'un dossier */
