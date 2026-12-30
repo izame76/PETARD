@@ -226,12 +226,10 @@ textarea {
     border-color: #a78bfa;
 }
 
-/* Liste des dossiers : un sous l'autre */
+/* Liste des dossiers */
 .folders {
-    display: flex !important;
-    flex-direction: column !important;
-    flex-wrap: nowrap;
-    align-items: stretch;
+    display: flex;
+    flex-direction: column;
     gap: 15px;
 
     flex: 1;
@@ -239,14 +237,13 @@ textarea {
     overflow-y: auto;
     overflow-x: hidden;
 
-    padding: 20px 30px 300px !important;
+    padding: 20px 30px 300px;
     box-sizing: border-box;
 }
 
 .folders .folder {
-    display: block;
-    width: 100%;
     flex: 0 0 auto;
+    width: 100%;
 }
 
 .folder {
