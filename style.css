@@ -471,3 +471,8 @@ body {
 .backup-buttons .import-label:hover {
     background: #333;
 }
+
+#folderEntries {
+    border-bottom: 2px solid #333333;
+    padding-bottom: 20px;
+}
