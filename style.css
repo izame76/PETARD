@@ -228,26 +228,22 @@ textarea {
 
 /* Liste des dossiers */
 .folders {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    display: flex;
+    flex-direction: column;
     gap: 15px;
 
     flex: 1;
     min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
-    align-content: start;
 
-    padding: 20px 30px;
+    padding: 20px 30px 300px;
     box-sizing: border-box;
 }
 
-/* Espace supplémentaire sous les dossiers */
-.folders::after {
-    content: "";
-    display: block;
-    height: 300px;
-    grid-column: 1 / -1;
+.folders .folder {
+    flex: 0 0 auto;
+    width: 100%;
 }
 
 .folder {
