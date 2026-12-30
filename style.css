@@ -226,12 +226,14 @@ textarea {
     border-color: #a78bfa;
 }
 
+/* Liste des dossiers */
 .folders {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
     align-content: start;
-    padding: 20px 30px 250px;
+    padding: 20px 30px 300px !important;
     box-sizing: border-box;
 }
 
