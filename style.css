@@ -10,6 +10,7 @@ body {
     background: #101114;
     color: white;
     min-height: 100vh;
+    padding-bottom: 250px;
 }
 
 header {
