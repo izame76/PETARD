@@ -227,9 +227,10 @@ textarea {
 }
 
 .folders {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 15px;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    align-content: start;
     padding: 20px 30px 250px;
     box-sizing: border-box;
 }
@@ -325,6 +326,7 @@ textarea {
 .delete-mode .entry-delete {
     display: block;
 }
+
 #folderEntries {
     display: flex;
     flex-direction: column;
@@ -333,8 +335,8 @@ textarea {
     min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 10px 5px 20px;
-    padding-bottom: 250px;
+    padding: 10px 5px 250px;
+    box-sizing: border-box;
 }
 
 #folderEntries .entry {
