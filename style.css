@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -372,40 +373,47 @@ html, body {
 
 /* Zone principale */
 main {
-    height: calc(100dvh - 120px);
+    height: calc(100vh - 120px);
     overflow: hidden;
     display: flex;
     flex-direction: column;
 }
 
+/* Liste des dossiers */
 .folders {
     flex: 1;
-    min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 20px 30px 250px;
-    box-sizing: border-box;
+    align-content: start;
+    padding: 20px 30px;
 }
 
-.folder-content.active {
-    display: flex;
-    flex-direction: column;
+/* Contenu d'un dossier */
+.folder-content {
+    display: none;
     flex: 1;
     min-height: 0;
     overflow: hidden;
+    flex-direction: column;
 }
 
+/* Dossier ouvert */
+.folder-content.active {
+    display: flex;
+}
+
+/* Boutons toujours visibles */
 .folder-actions {
     flex-shrink: 0;
 }
 
+/* Liste des phrases uniquement scrollable */
 #folderEntries {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 10px 5px 250px;
-    box-sizing: border-box;
+    padding: 10px 5px 20px;
 }
 
 /* Scrollbar noire */
@@ -464,20 +472,7 @@ body {
     background: #333;
 }
 
-/* Espace supplémentaire après le dernier dossier */
-.folders::after {
-    content: "";
-    display: block;
-    height: 200px;
-    width: 100%;
-    flex-shrink: 0;
-}
-
-/* Espace supplémentaire après la dernière phrase */
-#folderEntries::after {
-    content: "";
-    display: block;
-    height: 200px;
-    width: 100%;
-    flex-shrink: 0;
+#folderEntries {
+    border-bottom: 2px solid #333333;
+    padding-bottom: 20px;
 }
