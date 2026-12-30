@@ -226,47 +226,6 @@ textarea {
     border-color: #a78bfa;
 }
 
-.folders {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 15px;
-    padding: 30px;
-}
-
-.folder {
-    background: #1c1e23;
-    border: 1px solid #303239;
-    border-radius: 15px;
-    padding: 25px;
-    cursor: pointer;
-    color: white;
-    text-align: left;
-    transition: 0.2s;
-}
-
-.folder:hover {
-    background: #292b35;
-    transform: translateY(-3px);
-}
-
-.folder-icon {
-    font-size: 35px;
-    margin-bottom: 12px;
-}
-
-.folder h3 {
-    font-size: 17px;
-}
-
-.folder-content {
-    display: none;
-    padding: 30px;
-}
-
-.folder-content.active {
-    display: block;
-}
-
 #backBtn {
     background: #292b35;
     border: none;
@@ -323,33 +282,6 @@ textarea {
 
 .delete-mode .entry-delete {
     display: block;
-}
-#folderEntries {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-#folderEntries .entry {
-    width: 100%;
-    padding: 15px 45px 15px 18px;
-    border-radius: 10px;
-    background: #1c1e23;
-    border: 1px solid #303239;
-}
-
-#folderEntries .entry h3 {
-    display: none;
-}
-
-#folderEntries .entry p {
-    margin: 0;
-    font-size: 15px;
-    color: white;
-}
-
-#folderEntries .entry small {
-    display: none;
 }
 
 #sortBtn {
@@ -463,22 +395,4 @@ body {
 .backup-buttons button:hover,
 .backup-buttons .import-label:hover {
     background: #333;
-}
-
-/* Espace supplémentaire après le dernier dossier */
-.folders::after {
-    content: "";
-    display: block;
-    height: 200px;
-    width: 100%;
-    flex-shrink: 0;
-}
-
-/* Espace supplémentaire après la dernière phrase */
-#folderEntries::after {
-    content: "";
-    display: block;
-    height: 200px;
-    width: 100%;
-    flex-shrink: 0;
 }
