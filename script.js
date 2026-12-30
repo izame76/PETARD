@@ -288,16 +288,6 @@ function saveMemories() {
 
 displayMemories();
 
-// Sauvegarder
-function saveMemories() {
-    localStorage.setItem(
-        "memories",
-        JSON.stringify(memories)
-    );
-
-    displayMemories();
-}
-
 // Ajouter un souvenir
 form.addEventListener("submit", (e) => {
     e.preventDefault();
