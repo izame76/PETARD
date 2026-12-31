@@ -743,3 +743,155 @@ body {
 .settings-panel > * {
     flex-shrink: 0;
 }
+
+/* SYSTEME DE RECHERCHE */
+
+.search-section {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.search-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.search-type-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 8px;
+    background: #292b31;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.search-type-btn.active {
+    flex: 0 0 auto;
+    order: -1;
+    background: #514466;
+    border-color: #8d77b5;
+}
+
+.search-type-btn.hidden {
+    display: none;
+}
+
+.search-panel {
+    display: none;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-panel.active {
+    display: flex;
+}
+
+.search-panel > input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 10px;
+    background: #30323a;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 8px;
+}
+
+.search-range {
+    display: none;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    gap: 6px;
+}
+
+.search-range.active {
+    display: flex;
+}
+
+.search-range label {
+    color: white;
+    font-size: 12px;
+}
+
+.search-range input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 5px;
+    background: #30323a;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 8px;
+}
+
+.search-tags {
+    display: none;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex: 1;
+}
+
+.search-tags.active {
+    display: flex;
+}
+
+.search-tag-btn {
+    padding: 7px 10px;
+    background: #393047;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.search-tag-btn.selected {
+    background: #8d77b5;
+    border-color: white;
+}
+
+#resetSearch {
+    padding: 8px 10px;
+    background: #393939;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* Adaptation pour les petits écrans */
+
+@media (max-width: 500px) {
+    .search-buttons {
+        gap: 5px;
+    }
+
+    .search-type-btn {
+        padding: 9px 5px;
+        font-size: 12px;
+    }
+
+    .search-panel.active {
+        gap: 5px;
+    }
+
+    .search-range {
+        flex-wrap: wrap;
+    }
+
+    .search-range label {
+        font-size: 10px;
+    }
+
+    #resetSearch {
+        font-size: 11px;
+        padding: 7px;
+    }
+}

@@ -17,6 +17,43 @@
         <div id="folders" class="folders"></div>
 
         <div id="folderContent" class="folder-content">
+            <div class="search-section">
+                <div class="search-buttons" id="searchButtons">
+                    <button type="button" class="search-type-btn" data-type="words">Mots</button>
+                    <button type="button" class="search-type-btn" data-type="tags">Tags</button>
+                    <button type="button" class="search-type-btn" data-type="date">Dates</button>
+                    <button type="button" class="search-type-btn" data-type="time">Heures</button>
+                </div>
+
+                <div id="searchPanel" class="search-panel">
+                    <input
+                        type="text"
+                        id="searchWords"
+                        placeholder="Rechercher un mot..."
+                    >
+
+                    <div id="searchTags" class="search-tags"></div>
+
+                    <div id="searchDate" class="search-range">
+                        <label>Début</label>
+                        <input type="date" id="dateStart">
+
+                        <label>Fin</label>
+                        <input type="date" id="dateEnd">
+                    </div>
+
+                    <div id="searchTime" class="search-range">
+                        <label>Début</label>
+                        <input type="time" id="timeStart" step="3600">
+
+                        <label>Fin</label>
+                        <input type="time" id="timeEnd" step="3600">
+                    </div>
+
+                </div>
+                <button type="button" id="resetSearch">Réinitialiser</button>
+            </div>
+
             <div class="folder-actions">
                 <button id="backBtn">⬅️</button>
                 <button id="deleteModeBtn">🗑</button>

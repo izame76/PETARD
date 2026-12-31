@@ -328,12 +328,13 @@ function openFolder(name) {
     const filteredMemories = memories
         .map((memory, index) => ({ memory, index }))
         .filter(({ memory }) => {
-            return (
+            const bonDossier =
                 name === nom_dosier_total ||
                 (name === nom_dosier_autre
                     ? getFolderName(memory) === "Autres personnes"
-                    : memory.person.toLowerCase() === name.toLowerCase())
-            );
+                    : memory.person.toLowerCase() === name.toLowerCase());
+
+            return bonDossier && correspondRecherche(memory);
         });
 
     // Trier du plus récent au plus ancien
@@ -541,7 +542,7 @@ document.getElementById("importFile").addEventListener("change", (event) => {
 
 const SYNC_URL = "https://petard-sync.kyjyoulmg.workers.dev/memories";
 
-let syncPassword = "CAALES";
+let syncPassword = "";
 
 // Charger les souvenirs depuis GitHub
 async function loadFromGitHub() {
@@ -795,3 +796,232 @@ function couleurTexteTag(couleurFond) {
 
     return luminosite >= 150 ? "#000000" : "#ffffff";
 }
+
+// SYSTEME DE RECHERCHE
+
+const searchButtonsContainer = document.getElementById("searchButtons");
+const searchButtons = document.querySelectorAll(".search-type-btn");
+
+const searchPanel = document.getElementById("searchPanel");
+const searchWords = document.getElementById("searchWords");
+const searchTags = document.getElementById("searchTags");
+
+const searchDate = document.getElementById("searchDate");
+const searchTime = document.getElementById("searchTime");
+
+const dateStart = document.getElementById("dateStart");
+const dateEnd = document.getElementById("dateEnd");
+
+const timeStart = document.getElementById("timeStart");
+const timeEnd = document.getElementById("timeEnd");
+
+const resetSearch = document.getElementById("resetSearch");
+
+let activeSearchType = null;
+let selectedSearchTags = [];
+
+// Ouvrir ou fermer une catégorie
+function ouvrirRecherche(type) {
+    if (activeSearchType === type) {
+        activeSearchType = null;
+    } else {
+        activeSearchType = type;
+    }
+
+    searchButtons.forEach(button => {
+        const actif = button.dataset.type === activeSearchType;
+
+        button.classList.toggle("active", actif);
+        button.classList.toggle("hidden", activeSearchType !== null && !actif);
+
+        // Le bouton sélectionné passe tout à gauche
+        if (actif) {
+            searchButtonsContainer.prepend(button);
+        }
+    });
+
+    searchPanel.classList.toggle(
+        "active",
+        activeSearchType !== null
+    );
+
+    searchWords.style.display =
+        activeSearchType === "words" ? "block" : "none";
+
+    searchTags.classList.toggle(
+        "active",
+        activeSearchType === "tags"
+    );
+
+    searchDate.classList.toggle(
+        "active",
+        activeSearchType === "date"
+    );
+
+    searchTime.classList.toggle(
+        "active",
+        activeSearchType === "time"
+    );
+}
+
+searchButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        ouvrirRecherche(button.dataset.type);
+    });
+});
+
+
+// Afficher tous les tags dans la recherche
+function afficherTagsRecherche() {
+    searchTags.innerHTML = "";
+
+    tagsDisponibles.forEach(tag => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "search-tag-btn";
+        button.textContent = tag;
+
+        button.classList.toggle(
+            "selected",
+            selectedSearchTags.includes(tag)
+        );
+
+        button.addEventListener("click", () => {
+            if (selectedSearchTags.includes(tag)) {
+                selectedSearchTags = selectedSearchTags.filter(
+                    t => t !== tag
+                );
+            } else {
+                selectedSearchTags.push(tag);
+            }
+
+            afficherTagsRecherche();
+            openFolder(folderTitle.textContent);
+        });
+
+        searchTags.appendChild(button);
+    });
+}
+
+afficherTagsRecherche();
+
+
+// Vérifier si un souvenir correspond à la recherche
+function correspondRecherche(memory) {
+
+    // Recherche par mots
+    const mots = searchWords.value.trim().toLowerCase();
+
+    if (mots) {
+        const contenu = memory.phrase.toLowerCase();
+
+        if (!contenu.includes(mots)) {
+            return false;
+        }
+    }
+
+    // Recherche par tags
+    if (selectedSearchTags.length > 0) {
+        const tags = memory.tags || [];
+
+        const correspond = selectedSearchTags.some(tag =>
+            tags.includes(tag)
+        );
+
+        if (!correspond) {
+            return false;
+        }
+    }
+
+    // Recherche par date
+    if (dateStart.value || dateEnd.value) {
+        if (!memory.date) return false;
+
+        const dateMemoire = memory.date.slice(0, 10);
+
+        if (dateStart.value && dateEnd.value) {
+            if (
+                dateMemoire < dateStart.value ||
+                dateMemoire > dateEnd.value
+            ) {
+                return false;
+            }
+        } else {
+            const dateRecherche = dateStart.value || dateEnd.value;
+
+            if (dateMemoire !== dateRecherche) {
+                return false;
+            }
+        }
+    }
+
+    // Recherche par heure entière
+    if (timeStart.value || timeEnd.value) {
+        if (!memory.date) return false;
+
+        const heureMemoire = Number(memory.date.slice(11, 13));
+
+        const debut = timeStart.value
+            ? Number(timeStart.value.slice(0, 2))
+            : null;
+
+        const fin = timeEnd.value
+            ? Number(timeEnd.value.slice(0, 2))
+            : null;
+
+        if (debut !== null && fin !== null) {
+            if (heureMemoire < debut || heureMemoire > fin) {
+                return false;
+            }
+        } else {
+            const heureRecherche = debut !== null ? debut : fin;
+
+            if (heureMemoire !== heureRecherche) {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
+
+// Actualiser les résultats à chaque changement
+searchWords.addEventListener("input", () => {
+    openFolder(folderTitle.textContent);
+});
+
+dateStart.addEventListener("change", () => {
+    openFolder(folderTitle.textContent);
+});
+
+dateEnd.addEventListener("change", () => {
+    openFolder(folderTitle.textContent);
+});
+
+timeStart.addEventListener("change", () => {
+    openFolder(folderTitle.textContent);
+});
+
+timeEnd.addEventListener("change", () => {
+    openFolder(folderTitle.textContent);
+});
+
+
+// Réinitialiser toute la recherche
+resetSearch.addEventListener("click", () => {
+    searchWords.value = "";
+
+    dateStart.value = "";
+    dateEnd.value = "";
+
+    timeStart.value = "";
+    timeEnd.value = "";
+
+    selectedSearchTags = [];
+
+    afficherTagsRecherche();
+
+    openFolder(folderTitle.textContent);
+});
