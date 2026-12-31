@@ -416,7 +416,7 @@ function openFolder(name) {
                 const couleurFond = tagColors[tag] || "#393047";
                 tagElement.style.backgroundColor = couleurFond;
                 tagElement.style.color = couleurTexteTag(couleurFond);
-                
+
                 tagsContainer.appendChild(tagElement);
             });
 
@@ -541,7 +541,7 @@ document.getElementById("importFile").addEventListener("change", (event) => {
 
 const SYNC_URL = "https://petard-sync.kyjyoulmg.workers.dev/memories";
 
-let syncPassword = null;
+let syncPassword = "";
 
 // Charger les souvenirs depuis GitHub
 async function loadFromGitHub() {
@@ -575,15 +575,6 @@ async function loadFromGitHub() {
 
 // Sauvegarder les souvenirs sur GitHub
 async function syncToGitHub() {
-    if (syncPassword === null) {
-        syncPassword = prompt("Mot de passe de synchronisation :");
-
-        if (!syncPassword) {
-            syncPassword = null;
-            return;
-        }
-    }
-
     try {
         const response = await fetch(SYNC_URL, {
             method: "POST",
@@ -599,14 +590,11 @@ async function syncToGitHub() {
         const result = await response.json();
 
         if (!response.ok) {
-            if (response.status === 401) {
-                syncPassword = null;
-            }
-
             throw new Error(result.error || "Erreur de sauvegarde");
         }
 
         console.log("Sauvegarde GitHub réussie !");
+
     } catch (error) {
         console.error("Erreur de synchronisation :", error);
         alert("La sauvegarde GitHub a échoué : " + error.message);
