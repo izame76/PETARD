@@ -23,6 +23,7 @@
                 <button id="sortBtn">⬇️</button>
                 <button id="toggleDateBtn" title="Afficher ou masquer la date">📅</button>
                 <button id="toggleTimeBtn" title="Afficher ou masquer l'heure">🕒</button>
+                <button id="toggleTagsBtn" title="Afficher ou masquer les tags">🏷️</button>
             </div>
             <h2 id="folderTitle"></h2>
             <div id="folderEntries" class="entries"></div>
@@ -82,6 +83,9 @@
             >
             <button id="saveOtherEmojiBtn">Valider</button>
         </div>
+
+        <h3 class="settings-subtitle">Couleur de chaque tag</h3>
+        <div id="tagColorsSettings" class="tag-colors-settings"></div>
     </div>
 
     <!-- Panel ajout -->
@@ -101,6 +105,9 @@
                 placeholder="Ou écrire un autre nom..."
                 required
             >
+
+            <label>Tags</label>
+            <div id="tagButtons" class="tag-buttons"></div>
 
             <label>Phrase</label>
             <textarea

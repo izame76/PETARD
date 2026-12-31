@@ -1,3 +1,14 @@
+const tagsDisponibles = [
+    "def",
+    "sous k",
+    "bouré",
+    "sobre",
+    "nuit blanche",
+    "chuchoté",
+    "serieux",
+    "enjoyer",
+    "étoile dans les yeux"
+];
 
 const addBtn = document.getElementById("addBtn");
 const closeBtn = document.getElementById("closeBtn");
@@ -38,7 +49,7 @@ sortBtn.addEventListener("click", () => {
 // Liste des personnes enregistrée sur l'appareil
 let personnes = JSON.parse(
     localStorage.getItem("personnes") ||
-    '["Charlie","Esteban","Anaïs","Adrian","Lily","Stella"]'
+    '["Charlie","Esteban","Anaīs","Adrian","Lily","Stella"]'
 );
 
 // Emojis personnalisés des dossiers
@@ -387,12 +398,33 @@ function openFolder(name) {
                 formattedDate = " - " + details.join(" - ");
             }
         }
+
         const line = document.createElement("p");
 
         line.textContent =
             `${memory.phrase} - ${memory.person}${formattedDate}`;
 
+        if (showTags && memory.tags && memory.tags.length > 0) {
+            const tagsContainer = document.createElement("span");
+            tagsContainer.className = "entry-tags";
+
+            memory.tags.forEach(tag => {
+                const tagElement = document.createElement("span");
+                tagElement.className = "memory-tag";
+                tagElement.textContent = tag;
+
+                const couleurFond = tagColors[tag] || "#393047";
+                tagElement.style.backgroundColor = couleurFond;
+                tagElement.style.color = couleurTexteTag(couleurFond);
+                
+                tagsContainer.appendChild(tagElement);
+            });
+
+            line.append(" - ", tagsContainer);
+        }
+
         card.append(line, deleteBtn);
+        
         folderEntries.appendChild(card);
     });
 }
@@ -426,7 +458,8 @@ form.addEventListener("submit", (e) => {
     const memory = {
         person: personInput.value.trim(),
         phrase: phraseInput.value.trim(),
-        date: dateInput.value || ""
+        date: dateInput.value || "",
+        tags: [...tagsSelectionnes]
     };
 
     if (!memory.person || !memory.phrase) return;
@@ -436,6 +469,8 @@ form.addEventListener("submit", (e) => {
     saveMemories();
 
     form.reset();
+    tagsSelectionnes = [];
+    afficherTags();
     closePanel();
 });
 
@@ -657,3 +692,118 @@ toggleTimeBtn.addEventListener("click", () => {
 });
 
 updateDateTimeButtons();
+
+// TAGS DISPONIBLES
+const tagButtons = document.getElementById("tagButtons");
+
+let tagsSelectionnes = [];
+
+function afficherTags() {
+    tagButtons.innerHTML = "";
+
+    tagsDisponibles.forEach(tag => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "tag-btn";
+        button.textContent = tag;
+
+        button.addEventListener("click", () => {
+            if (tagsSelectionnes.includes(tag)) {
+                tagsSelectionnes = tagsSelectionnes.filter(
+                    t => t !== tag
+                );
+            } else {
+                tagsSelectionnes.push(tag);
+            }
+
+            button.classList.toggle(
+                "selected",
+                tagsSelectionnes.includes(tag)
+            );
+        });
+
+        tagButtons.appendChild(button);
+    });
+}
+
+afficherTags();
+
+// AFFICHAGE DES TAGS
+
+let showTags = localStorage.getItem("showTags") !== "false";
+
+const toggleTagsBtn = document.getElementById("toggleTagsBtn");
+
+function updateTagsButton() {
+    toggleTagsBtn.classList.toggle("active", showTags);
+}
+
+toggleTagsBtn.addEventListener("click", () => {
+    showTags = !showTags;
+
+    localStorage.setItem("showTags", showTags);
+
+    updateTagsButton();
+    openFolder(folderTitle.textContent);
+});
+
+updateTagsButton();
+
+// Couleurs individuelles des tags
+let tagColors = JSON.parse(
+    localStorage.getItem("tagColors") || "{}"
+);
+
+const tagColorsSettings = document.getElementById("tagColorsSettings");
+
+function sauvegarderTagColors() {
+    localStorage.setItem("tagColors", JSON.stringify(tagColors));
+}
+
+function afficherReglagesCouleursTags() {
+    tagColorsSettings.innerHTML = "";
+
+    tagsDisponibles.forEach(tag => {
+        const ligne = document.createElement("div");
+        ligne.className = "tag-color-row";
+
+        const nom = document.createElement("span");
+        nom.textContent = tag;
+
+        const couleur = document.createElement("input");
+        couleur.type = "color";
+        couleur.value = tagColors[tag] || "#393047";
+
+        couleur.addEventListener("input", () => {
+            tagColors[tag] = couleur.value;
+            sauvegarderTagColors();
+            actualiserCouleursTags();
+        });
+
+        ligne.append(nom, couleur);
+        tagColorsSettings.appendChild(ligne);
+    });
+}
+
+function actualiserCouleursTags() {
+    document.querySelectorAll(".memory-tag").forEach(element => {
+        const tag = element.textContent;
+        element.style.backgroundColor = tagColors[tag] || "#393047";
+    });
+}
+
+afficherReglagesCouleursTags();
+
+function couleurTexteTag(couleurFond) {
+    const hex = couleurFond.replace("#", "");
+
+    const r = parseInt(hex.substring(0, 2), 16);
+    const g = parseInt(hex.substring(2, 4), 16);
+    const b = parseInt(hex.substring(4, 6), 16);
+
+    // Luminosité de la couleur
+    const luminosite = (r * 299 + g * 587 + b * 114) / 1000;
+
+    return luminosite >= 150 ? "#000000" : "#ffffff";
+}
