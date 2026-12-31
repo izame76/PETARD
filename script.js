@@ -8,6 +8,7 @@ const tagsDisponibles = [
     "def",
     "sous k",
     "bouré",
+    "arraché",
     "sobre",
     "nuit blanche",
     "chuchoté",
