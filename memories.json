@@ -490,6 +490,14 @@
         "def",
         "sous k"
       ]
+    },
+    {
+      "person": "Charlie",
+      "phrase": "Ça m'a hilaré de l'intérieur",
+      "date": "2027-01-01T00:05",
+      "tags": [
+        "def"
+      ]
     }
   ]
 }
