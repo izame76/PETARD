@@ -248,29 +248,20 @@
       ]
     },
     {
-      "person": "Charlie",
-      "phrase": "Look look look",
-      "date": "2026-09-13T07:00",
+      "person": "Adrian",
+      "phrase": "Il fait si bon dehors",
+      "date": "2026-10-19T20:26",
       "tags": [
-        "def",
-        "bouré",
-        "nuit blanche"
+        "sous k"
       ]
     },
     {
-      "person": "Erwan",
-      "phrase": "La Baleine it is the CE",
-      "date": "2026-09-13T07:30",
+      "person": "Adrian",
+      "phrase": "Siamo tutti sérum phy - Adrian",
+      "date": "2026-10-21T22:20",
       "tags": [
-        "sobre",
-        "nuit blanche"
+        "sobre"
       ]
-    },
-    {
-      "person": "Erwan",
-      "phrase": "C'est vrai que quand tu dors tu t'en rends pas compte, mais c'est si looong",
-      "date": "2026-09-13T09:00",
-      "tags": []
     }
   ]
 }
