@@ -1,436 +1,23 @@
+
+/* ============================================================
+   1. RÉINITIALISATION GÉNÉRALE
+   ============================================================ */
+
+/* Supprime les marges et espacements par défaut
+   et uniformise le calcul des dimensions */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #101114;
-    color: white;
-    min-height: 100vh;
-}
-
-header {
-    padding: 40px;
-    text-align: center;
-}
-
-header h1 {
-    font-size: 32px;
-    margin-bottom: 10px;
-}
-
-header p {
-    color: #999;
-}
-
-.entries {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-    padding: 30px;
-}
-
-.entry {
-    background: #1c1e23;
-    padding: 22px;
-    border-radius: 15px;
-    border: 1px solid #303239;
-}
-
-.entry h3 {
-    color: #a78bfa;
-    margin-bottom: 12px;
-}
-
-.entry p {
-    line-height: 1.5;
-    margin-bottom: 15px;
-}
-
-.entry small {
-    color: #888;
-}
-
-.delete-btn {
-    display: block;
-    margin-top: 15px;
-    background: #392126;
-    color: #ff7777;
-    border: none;
-    padding: 9px 14px;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-/* Bouton + */
-
-.add-btn {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    width: 65px;
-    height: 65px;
-    border: none;
-    border-radius: 50%;
-    background: #8b5cf6;
-    color: white;
-    font-size: 38px;
-    cursor: pointer;
-    box-shadow: 0 5px 25px #0008;
-    transition: 0.2s;
-}
-
-.add-btn:hover {
-    transform: scale(1.1);
-    background: #a78bfa;
-}
-
-/* Panel */
-.panel {
-    position: fixed;
-    top: 0;
-    right: -420px;
-    width: 400px;
-    max-width: 90%;
-    height: 100dvh;
-    box-sizing: border-box;
-    padding: 30px;
-    background: #1c1e23;
-    color: white;
-    z-index: 10;
-    transition: right 0.3s ease;
-    box-shadow: -5px 0 30px #0005;
-
-    overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
-}
-
-.panel.active {
-    right: 0;
-}
-
-.panel-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 35px;
-}
-
-.panel-header h2 {
-    font-size: 20px;
-}
-
-.panel-header button {
-    background: none;
-    color: white;
-    border: none;
-    font-size: 30px;
-    cursor: pointer;
-}
-
-form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-form label {
-    color: #bbb;
-    margin-top: 10px;
-}
-
-input, textarea {
-    width: 100%;
-    padding: 14px;
-    border-radius: 9px;
-    border: 1px solid #383a42;
-    background: #101114;
-    color: white;
-    font-size: 15px;
-    outline: none;
-}
-
-input:focus, textarea:focus {
-    border-color: #8b5cf6;
-}
-
-textarea {
-    min-height: 120px;
-    resize: vertical;
-}
-
-.save-btn {
-    margin-top: 20px;
-    padding: 15px;
-    background: #8b5cf6;
-    color: white;
-    border: none;
-    border-radius: 9px;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.save-btn:hover {
-    background: #7c3aed;
-}
-
-/* Fond sombre */
-
-.overlay {
-    position: fixed;
-    inset: 0;
-    background: #0009;
-    opacity: 0;
-    visibility: hidden;
-    z-index: 5;
-    transition: 0.3s;
-}
-
-.overlay.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-@media (max-width: 500px) {
-    header {
-        padding: 30px 15px;
-    }
-
-    .entries {
-        padding: 15px;
-    }
-}
-
-.person-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 5px;
-}
-
-.person-btn {
-    background: #292b35;
-    color: white;
-    border: 1px solid #444653;
-    padding: 10px 15px;
-    border-radius: 20px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.person-btn:hover {
-    background: #8b5cf6;
-}
-
-.person-btn.selected {
-    background: #8b5cf6;
-    border-color: #a78bfa;
-}
-
-/* Liste des dossiers */
-.folders {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
-
-    padding: 20px 30px 300px;
-    box-sizing: border-box;
-}
-
-.folders .folder {
-    flex: 0 0 auto;
-    width: 100%;
-}
-
-.folder {
-    background: #1c1e23;
-    border: 1px solid #303239;
-    border-radius: 15px;
-    padding: 25px;
-    cursor: pointer;
-    color: white;
-    text-align: left;
-    transition: 0.2s;
-}
-
-.folder:hover {
-    background: #292b35;
-    transform: translateY(-3px);
-}
-
-.folder-icon {
-    font-size: 35px;
-    margin-bottom: 12px;
-}
-
-.folder h3 {
-    font-size: 17px;
-}
-
-.folder-content {
-    display: none;
-    padding: 30px;
-}
-
-.folder-content.active {
-    display: block;
-}
-
-#backBtn {
-    background: #292b35;
-    border: none;
-    color: white;
-    padding: 12px 18px;
-    border-radius: 8px;
-    cursor: pointer;
-    margin-bottom: 25px;
-}
-
-.folder-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 25px;
-}
-
-#backBtn {
-    margin-bottom: 0;
-}
-
-#deleteModeBtn {
-    background: #292b35;
-    border: 1px solid #444653;
-    color: white;
-    padding: 12px 18px;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-#deleteModeBtn.active {
-    background: #8b2525;
-    border-color: #ef4444;
-}
-
-.entry {
-    position: relative;
-}
-
-.entry-delete {
-    display: none;
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    background: #dc2626;
-    color: white;
-    border: none;
-    border-radius: 50%;
-    width: 30px;
-    height: 30px;
-    cursor: pointer;
-    font-size: 17px;
-}
-
-.delete-mode .entry-delete {
-    display: block;
-}
-
-#folderEntries {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding: 10px 5px 300px !important;
-    box-sizing: border-box;
-}
-
-#folderEntries .entry {
-    width: 100%;
-    padding: 15px 45px 15px 18px;
-    border-radius: 10px;
-    background: #1c1e23;
-    border: 1px solid #303239;
-}
-
-#folderEntries .entry h3 {
-    display: none;
-}
-
-#folderEntries .entry p {
-    margin: 0;
-    font-size: 15px;
-    color: white;
-}
-
-#folderEntries .entry small {
-    display: none;
-}
-
-#sortBtn {
-    background: #292b35;
-    border: 1px solid #444653;
-    color: white;
-    padding: 12px 18px;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-#sortBtn:hover {
-    background: #8b5cf6;
-}
-
-/* Empêcher le scroll de toute la page */
-html, body {
-    height: 100%;
-    overflow: hidden;
-}
-
-/* Zone principale */
-main {
-    height: calc(100vh - 120px);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-}
-
-/* Contenu d'un dossier */
-.folder-content {
-    display: none;
-    flex: 1;
-    min-height: 0;
-    overflow: hidden;
-    flex-direction: column;
-}
-
-/* Dossier ouvert */
-.folder-content.active {
-    display: flex;
-}
-
-/* Boutons toujours visibles */
-.folder-actions {
-    flex-shrink: 0;
-}
-
-/* Liste des phrases uniquement scrollable */
-
-/* Scrollbar noire */
+/* Personnalisation générale de la barre de défilement */
 * {
     scrollbar-color: #000000 #1c1e23;
     scrollbar-width: thin;
 }
 
-/* Chrome, Edge et Safari */
+/* Barre de défilement pour Chrome, Edge et Safari */
 ::-webkit-scrollbar {
     width: 8px;
 }
@@ -448,11 +35,534 @@ main {
     background: #333333;
 }
 
-body {
-  padding: 20px;
-  box-sizing: border-box;
+
+/* ============================================================
+   2. STRUCTURE GÉNÉRALE DE LA PAGE
+   ============================================================ */
+
+/* Empêche le défilement global de la page */
+html, body {
+    height: 100%;
+    overflow: hidden;
 }
 
+/* Apparence générale du corps de la page */
+body {
+    font-family: Arial, sans-serif;
+    background: #101114;
+    color: white;
+    min-height: 100vh;
+}
+
+/* Espacement intérieur général */
+body {
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Organisation de la zone principale */
+main {
+    height: calc(100vh - 120px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    margin-top: 5px;
+}
+
+
+/* ============================================================
+   3. EN-TÊTE
+   ============================================================ */
+
+/* Centre le contenu de l'en-tête */
+header {
+    text-align: center;
+}
+
+/* Titre principal */
+header h1 {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+/* Texte secondaire de l'en-tête */
+header p {
+    color: #999;
+}
+
+
+/* ============================================================
+   4. AFFICHAGE DES ENTRÉES
+   ============================================================ */
+
+/* Organisation des entrées sous forme de grille */
+.entries {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 30px;
+}
+
+/* Apparence générale d'une entrée */
+.entry {
+    background: #1c1e23;
+    padding: 22px;
+    border-radius: 15px;
+    border: 1px solid #303239;
+}
+
+/* Positionnement relatif pour les boutons internes */
+.entry {
+    position: relative;
+}
+
+/* Titre d'une entrée */
+.entry h3 {
+    color: #a78bfa;
+    margin-bottom: 12px;
+}
+
+/* Texte d'une entrée */
+.entry p {
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* Informations secondaires d'une entrée */
+.entry small {
+    color: #888;
+}
+
+/* Bouton de suppression classique */
+.delete-btn {
+    display: block;
+    margin-top: 15px;
+    background: #392126;
+    color: #ff7777;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+/* ============================================================
+   5. BOUTON D'AJOUT
+   ============================================================ */
+
+/* Bouton flottant permettant d'ajouter une entrée */
+.add-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 65px;
+    height: 65px;
+    border: none;
+    border-radius: 50%;
+    background: #8b5cf6;
+    color: white;
+    font-size: 38px;
+    cursor: pointer;
+    box-shadow: 0 5px 25px #0008;
+    transition: 0.2s;
+}
+
+/* Effet visuel au survol du bouton */
+.add-btn:hover {
+    transform: scale(1.1);
+    background: #a78bfa;
+}
+
+
+/* ============================================================
+   6. PANNEAU LATÉRAL D'AJOUT
+   ============================================================ */
+
+/* Panneau latéral initialement placé hors de l'écran */
+.panel {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 400px;
+    max-width: 90%;
+    height: 100dvh;
+    box-sizing: border-box;
+    padding: 30px;
+    background: #1c1e23;
+    color: white;
+    z-index: 10;
+    transition: right 0.3s ease;
+    box-shadow: -5px 0 30px #0005;
+
+    /* Gestion du défilement intérieur */
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Affiche le panneau lorsqu'il est actif */
+.panel.active {
+    right: 0;
+}
+
+/* Organisation de l'en-tête du panneau */
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+/* Titre du panneau */
+.panel-header h2 {
+    font-size: 20px;
+}
+
+/* Bouton de fermeture du panneau */
+.panel-header button {
+    background: none;
+    color: white;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+
+/* ============================================================
+   7. FORMULAIRES ET CHAMPS DE SAISIE
+   ============================================================ */
+
+/* Organisation verticale des éléments du formulaire */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Apparence des étiquettes */
+form label {
+    color: #bbb;
+    margin-top: 10px;
+}
+
+/* Apparence générale des champs de saisie */
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 9px;
+    border: 1px solid #383a42;
+    background: #101114;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+/* Couleur de la bordure lorsqu'un champ est sélectionné */
+input:focus, textarea:focus {
+    border-color: #8b5cf6;
+}
+
+/* Dimensions et comportement de la zone de texte */
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Bouton d'enregistrement */
+.save-btn {
+    margin-top: 20px;
+    padding: 15px;
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Effet au survol du bouton d'enregistrement */
+.save-btn:hover {
+    background: #7c3aed;
+}
+
+
+/* ============================================================
+   8. FOND SOMBRE ET SUPERPOSITION
+   ============================================================ */
+
+/* Fond sombre affiché derrière les panneaux */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 5;
+    transition: 0.3s;
+}
+
+/* Rend le fond sombre visible */
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* ============================================================
+   9. GESTION DES PERSONNES
+   ============================================================ */
+
+/* Organisation des boutons de sélection des personnes */
+.person-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 5px;
+}
+
+/* Apparence des boutons de personnes */
+.person-btn {
+    background: #292b35;
+    color: white;
+    border: 1px solid #444653;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Couleur au survol */
+.person-btn:hover {
+    background: #8b5cf6;
+}
+
+/* Apparence d'une personne sélectionnée */
+.person-btn.selected {
+    background: #8b5cf6;
+    border-color: #a78bfa;
+}
+
+
+/* ============================================================
+   10. GESTION DES DOSSIERS
+   ============================================================ */
+
+/* Liste verticale des dossiers avec défilement */
+.folders {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 20px 30px 300px;
+    box-sizing: border-box;
+}
+
+/* Chaque dossier occupe toute la largeur disponible */
+.folders .folder {
+    flex: 0 0 auto;
+    width: 100%;
+}
+
+/* Apparence générale d'un dossier */
+.folder {
+    background: #1c1e23;
+    border: 1px solid #303239;
+    border-radius: 15px;
+    padding: 25px;
+    cursor: pointer;
+    color: white;
+    text-align: left;
+    transition: 0.2s;
+}
+
+/* Effet visuel au survol d'un dossier */
+.folder:hover {
+    background: #292b35;
+    transform: translateY(-3px);
+}
+
+/* Taille de l'icône du dossier */
+.folder-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+/* Titre du dossier */
+.folder h3 {
+    font-size: 17px;
+}
+
+/* Contenu d'un dossier masqué par défaut */
+.folder-content {
+    display: none;
+    padding: 30px;
+}
+
+/* Affichage du contenu d'un dossier actif */
+.folder-content.active {
+    display: block;
+}
+
+/* Bouton de retour à la liste des dossiers */
+#backBtn {
+    background: #292b35;
+    border: none;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+/* Organisation des boutons d'action d'un dossier */
+.folder-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+/* Ajustement de la marge du bouton retour */
+#backBtn {
+    margin-bottom: 0;
+}
+
+/* Bouton permettant d'activer le mode suppression */
+#deleteModeBtn {
+    background: #292b35;
+    border: 1px solid #444653;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Apparence du bouton lorsque le mode suppression est actif */
+#deleteModeBtn.active {
+    background: #8b2525;
+    border-color: #ef4444;
+}
+
+/* Bouton de suppression individuel dans une entrée */
+.entry-delete {
+    display: none;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+/* Affiche les boutons de suppression en mode suppression */
+.delete-mode .entry-delete {
+    display: block;
+}
+
+
+/* ============================================================
+   11. AFFICHAGE DES ENTRÉES DANS UN DOSSIER
+   ============================================================ */
+
+/* Liste verticale des entrées avec défilement indépendant */
+#folderEntries {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px 5px 300px !important;
+    box-sizing: border-box;
+}
+
+/* Apparence des entrées dans un dossier */
+#folderEntries .entry {
+    width: 100%;
+    padding: 15px 45px 15px 18px;
+    border-radius: 10px;
+    background: #1c1e23;
+    border: 1px solid #303239;
+}
+
+/* Masque les titres des entrées dans un dossier */
+#folderEntries .entry h3 {
+    display: none;
+}
+
+/* Affichage du texte des entrées */
+#folderEntries .entry p {
+    margin: 0;
+    font-size: 15px;
+    color: white;
+}
+
+/* Masque les informations secondaires */
+#folderEntries .entry small {
+    display: none;
+}
+
+
+/* ============================================================
+   12. TRI DES ENTRÉES
+   ============================================================ */
+
+/* Bouton permettant de trier les entrées */
+#sortBtn {
+    background: #292b35;
+    border: 1px solid #444653;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Effet au survol du bouton de tri */
+#sortBtn:hover {
+    background: #8b5cf6;
+}
+
+
+/* ============================================================
+   13. STRUCTURE ET DÉFILEMENT DES DOSSIERS OUVERTS
+   ============================================================ */
+
+/* Contenu d'un dossier organisé verticalement */
+.folder-content {
+    display: none;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    flex-direction: column;
+}
+
+/* Affichage du dossier ouvert */
+.folder-content.active {
+    display: flex;
+}
+
+/* Maintient les boutons d'action visibles */
+.folder-actions {
+    flex-shrink: 0;
+}
+
+
+/* ============================================================
+   14. SAUVEGARDE ET IMPORTATION
+   ============================================================ */
+
+/* Positionnement des boutons de sauvegarde et d'importation */
 .backup-buttons {
     position: fixed;
     top: 20px;
@@ -463,6 +573,7 @@ body {
     align-items: center;
 }
 
+/* Apparence des boutons de sauvegarde et du bouton d'import */
 .backup-buttons button,
 .backup-buttons .import-label {
     display: inline-block;
@@ -475,12 +586,18 @@ body {
     font-size: 14px;
 }
 
+/* Effet au survol des boutons */
 .backup-buttons button:hover,
 .backup-buttons .import-label:hover {
     background: #333;
 }
 
-/* Bouton paramètres en haut à gauche */
+
+/* ============================================================
+   15. BOUTON ET PANNEAU DES PARAMÈTRES
+   ============================================================ */
+
+/* Bouton d'ouverture des paramètres en haut à gauche */
 .settings-btn {
     position: absolute;
     left: 20px;
@@ -495,7 +612,7 @@ body {
     z-index: 10;
 }
 
-/* Panneau paramètres à gauche */
+/* Panneau des paramètres initialement caché à gauche */
 .settings-panel {
     position: fixed;
     top: 0;
@@ -519,17 +636,19 @@ body {
     display: flex;
     flex-direction: column;
 
+    /* Gestion du défilement intérieur */
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
 }
 
+/* Affiche le panneau des paramètres */
 .settings-panel.active {
     left: 0;
 }
 
-/* Contenu des paramètres */
+/* Organisation verticale du contenu des paramètres */
 .settings-content {
     display: flex;
     flex-direction: column;
@@ -539,6 +658,7 @@ body {
     flex-shrink: 0;
 }
 
+/* Apparence générale des actions dans les paramètres */
 .settings-action {
     display: block;
     width: 100%;
@@ -553,30 +673,43 @@ body {
     cursor: pointer;
 }
 
+/* Effet au survol des actions */
 .settings-action:hover {
     background: #383838;
 }
 
-/* Gestion des personnes */
+/* Empêche les éléments directs du panneau de rétrécir */
+.settings-panel > * {
+    flex-shrink: 0;
+}
 
+
+/* ============================================================
+   16. AJOUT ET GESTION DES PERSONNES DANS LES PARAMÈTRES
+   ============================================================ */
+
+/* Sous-titre de la section de gestion des personnes */
 .settings-subtitle {
     margin-top: 10px;
     margin-bottom: 15px;
     font-size: 17px;
 }
 
+/* Organisation du champ d'ajout et de son bouton */
 .add-person {
     display: flex;
     gap: 8px;
     margin-bottom: 20px;
 }
 
+/* Champ de saisie du nom d'une personne */
 .add-person input {
     min-width: 0;
     flex: 1;
     padding: 12px;
 }
 
+/* Bouton d'ajout d'une personne */
 .add-person button {
     background: #8b5cf6;
     color: white;
@@ -586,10 +719,12 @@ body {
     cursor: pointer;
 }
 
+/* Effet au survol du bouton d'ajout */
 .add-person button:hover {
     background: #7c3aed;
 }
 
+/* Liste verticale des personnes enregistrées */
 .managed-people {
     display: flex;
     flex-direction: column;
@@ -599,6 +734,7 @@ body {
     margin-bottom: 25px;
 }
 
+/* Présentation individuelle d'une personne */
 .managed-person {
     display: flex;
     align-items: center;
@@ -609,6 +745,7 @@ body {
     border-radius: 9px;
 }
 
+/* Bouton de suppression d'une personne */
 .managed-person button {
     background: #392126;
     color: #ff7777;
@@ -620,6 +757,12 @@ body {
     cursor: pointer;
 }
 
+
+/* ============================================================
+   17. PERSONNALISATION DES DOSSIERS
+   ============================================================ */
+
+/* Champ permettant de choisir l'emoji d'un dossier */
 .folder-emoji-input {
     width: 55px;
     min-width: 55px;
@@ -632,6 +775,12 @@ body {
     border-radius: 8px;
 }
 
+
+/* ============================================================
+   18. OPTIONS D'AFFICHAGE DE LA DATE ET DE L'HEURE
+   ============================================================ */
+
+/* Boutons permettant d'activer ou désactiver la date et l'heure */
 #toggleDateBtn,
 #toggleTimeBtn {
     background: #292929;
@@ -642,6 +791,7 @@ body {
     cursor: pointer;
 }
 
+/* Apparence des options activées */
 #toggleDateBtn.active,
 #toggleTimeBtn.active {
     color: white;
@@ -649,7 +799,12 @@ body {
     border-color: #8b5cf6;
 }
 
-/* Boutons de sélection des tags */
+
+/* ============================================================
+   19. GESTION DES TAGS
+   ============================================================ */
+
+/* Organisation des boutons de sélection des tags */
 .tag-buttons {
     display: flex;
     flex-wrap: wrap;
@@ -657,6 +812,7 @@ body {
     margin: 10px 0 20px;
 }
 
+/* Apparence des boutons de tags */
 .tag-btn {
     background: #292929;
     color: #aaa;
@@ -667,13 +823,14 @@ body {
     transition: 0.2s;
 }
 
+/* Apparence d'un tag sélectionné */
 .tag-btn.selected {
     background: #48415e;
     color: white;
     border-color: #8b5cf6;
 }
 
-/* Tags affichés dans les dossiers */
+/* Organisation des tags affichés dans les dossiers */
 .entry-tags {
     display: inline-flex;
     flex-wrap: wrap;
@@ -682,6 +839,7 @@ body {
     vertical-align: middle;
 }
 
+/* Apparence initiale d'un tag associé à une entrée */
 .memory-tag {
     background: #393047;
     color: #c9a7ff;
@@ -691,6 +849,7 @@ body {
     font-size: 11px;
 }
 
+/* Bouton d'activation de l'affichage des tags */
 #toggleTagsBtn {
     background: #292929;
     color: #777;
@@ -700,12 +859,14 @@ body {
     cursor: pointer;
 }
 
+/* Apparence du bouton lorsque les tags sont activés */
 #toggleTagsBtn.active {
     color: white;
     background: #48415e;
     border-color: #8b5cf6;
 }
 
+/* Apparence des tags avec une couleur personnalisable */
 .memory-tag {
     background: var(--memory-tag-color, #393047);
     color: white;
@@ -715,12 +876,19 @@ body {
     font-size: 11px;
 }
 
+
+/* ============================================================
+   20. PERSONNALISATION DES COULEURS DES TAGS
+   ============================================================ */
+
+/* Organisation verticale des options de couleurs */
 .tag-colors-settings {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
+/* Ligne de configuration d'une couleur de tag */
 .tag-color-row {
     display: flex;
     align-items: center;
@@ -731,6 +899,7 @@ body {
     border-radius: 8px;
 }
 
+/* Apparence du sélecteur de couleur */
 .tag-color-row input[type="color"] {
     width: 45px;
     height: 32px;
@@ -740,17 +909,18 @@ body {
     cursor: pointer;
 }
 
-.settings-panel > * {
-    flex-shrink: 0;
-}
 
-/* SYSTEME DE RECHERCHE */
+/* ============================================================
+   21. SYSTÈME DE RECHERCHE
+   ============================================================ */
 
+/* Conteneur principal de la recherche */
 .search-section {
     width: 100%;
     margin-bottom: 15px;
 }
 
+/* Organisation des boutons de recherche */
 .search-buttons {
     display: flex;
     align-items: center;
@@ -758,6 +928,7 @@ body {
     width: 100%;
 }
 
+/* Boutons permettant de choisir le type de recherche */
 .search-type-btn {
     flex: 1;
     min-width: 0;
@@ -769,6 +940,7 @@ body {
     cursor: pointer;
 }
 
+/* Apparence du type de recherche sélectionné */
 .search-type-btn.active {
     flex: 0 0 auto;
     order: -1;
@@ -776,10 +948,12 @@ body {
     border-color: #8d77b5;
 }
 
+/* Masque les types de recherche non affichés */
 .search-type-btn.hidden {
     display: none;
 }
 
+/* Panneau de recherche masqué par défaut */
 .search-panel {
     display: none;
     flex: 1;
@@ -788,10 +962,12 @@ body {
     gap: 8px;
 }
 
+/* Affiche le panneau de recherche actif */
 .search-panel.active {
     display: flex;
 }
 
+/* Champ de saisie du panneau de recherche */
 .search-panel > input[type="text"] {
     flex: 1;
     min-width: 0;
@@ -803,6 +979,7 @@ body {
     border-radius: 8px;
 }
 
+/* Zone de recherche par intervalle */
 .search-range {
     display: none;
     flex: 1;
@@ -811,15 +988,18 @@ body {
     gap: 6px;
 }
 
+/* Affiche la recherche par intervalle */
 .search-range.active {
     display: flex;
 }
 
+/* Étiquettes des champs de recherche par intervalle */
 .search-range label {
     color: white;
     font-size: 12px;
 }
 
+/* Champs de saisie des intervalles */
 .search-range input {
     flex: 1;
     min-width: 0;
@@ -832,6 +1012,7 @@ body {
     border-radius: 8px;
 }
 
+/* Zone contenant les tags utilisés pour la recherche */
 .search-tags {
     display: none;
     flex-wrap: wrap;
@@ -839,10 +1020,12 @@ body {
     flex: 1;
 }
 
+/* Affiche les tags de recherche */
 .search-tags.active {
     display: flex;
 }
 
+/* Boutons de sélection des tags dans la recherche */
 .search-tag-btn {
     padding: 7px 10px;
     background: #393047;
@@ -852,11 +1035,13 @@ body {
     cursor: pointer;
 }
 
+/* Apparence d'un tag sélectionné pour la recherche */
 .search-tag-btn.selected {
     background: #8d77b5;
     border-color: white;
 }
 
+/* Bouton permettant de réinitialiser la recherche */
 #resetSearch {
     padding: 8px 10px;
     background: #393939;
@@ -866,30 +1051,55 @@ body {
     cursor: pointer;
 }
 
-/* Adaptation pour les petits écrans */
 
+/* ============================================================
+   22. ADAPTATION AUX PETITS ÉCRANS
+   ============================================================ */
+
+/* Ajustements généraux pour les écrans de 500px maximum */
 @media (max-width: 500px) {
+
+    /* Réduit les espacements de l'en-tête */
+    header {
+        padding: 30px 15px;
+    }
+
+    /* Réduit les marges intérieures de la grille */
+    .entries {
+        padding: 15px;
+    }
+}
+
+/* Ajustements du système de recherche sur mobile */
+@media (max-width: 500px) {
+
+    /* Réduit l'espace entre les boutons de recherche */
     .search-buttons {
         gap: 5px;
     }
 
+    /* Adapte la taille des boutons de recherche */
     .search-type-btn {
         padding: 9px 5px;
         font-size: 12px;
     }
 
+    /* Réduit l'espace du panneau de recherche actif */
     .search-panel.active {
         gap: 5px;
     }
 
+    /* Autorise le retour à la ligne des champs d'intervalle */
     .search-range {
         flex-wrap: wrap;
     }
 
+    /* Réduit la taille des étiquettes */
     .search-range label {
         font-size: 10px;
     }
 
+    /* Adapte le bouton de réinitialisation */
     #resetSearch {
         font-size: 11px;
         padding: 7px;
