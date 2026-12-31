@@ -400,6 +400,14 @@
       "tags": [
         "def"
       ]
+    },
+    {
+      "person": "Charlie",
+      "phrase": "Je pigeonne avec Anaïs",
+      "date": "2026-10-17T16:00",
+      "tags": [
+        "sobre"
+      ]
     }
   ]
 }
