@@ -408,6 +408,14 @@
       "tags": [
         "sobre"
       ]
+    },
+    {
+      "person": "Charlie",
+      "phrase": "J'ai cru qu'il y avait un liquide qui coulait sur mon pied, c'était un chargeur",
+      "date": "2026-10-20T02:00",
+      "tags": [
+        "def"
+      ]
     }
   ]
 }
