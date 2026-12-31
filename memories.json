@@ -156,6 +156,15 @@
         "nuit blanche",
         "étoile dans les yeux"
       ]
+    },
+    {
+      "person": "Charlie",
+      "phrase": "J'ai oublie que t'étais là",
+      "date": "2026-08-27T09:00",
+      "tags": [
+        "sobre",
+        "nuit blanche"
+      ]
     }
   ]
 }
