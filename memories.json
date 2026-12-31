@@ -248,11 +248,22 @@
       ]
     },
     {
-      "person": "Adrian",
-      "phrase": "Il fait si bon dehors",
-      "date": "2026-10-19T20:26",
+      "person": "Charlie",
+      "phrase": "Look look look",
+      "date": "2026-09-13T07:00",
       "tags": [
-        "sous k"
+        "def",
+        "bouré",
+        "nuit blanche"
+      ]
+    },
+    {
+      "person": "Erwan",
+      "phrase": "La Baleine it is the CE",
+      "date": "2026-09-13T07:30",
+      "tags": [
+        "sobre",
+        "nuit blanche"
       ]
     }
   ]
