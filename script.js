@@ -541,7 +541,7 @@ document.getElementById("importFile").addEventListener("change", (event) => {
 
 const SYNC_URL = "https://petard-sync.kyjyoulmg.workers.dev/memories";
 
-let syncPassword = "";
+let syncPassword = "CAALES";
 
 // Charger les souvenirs depuis GitHub
 async function loadFromGitHub() {
