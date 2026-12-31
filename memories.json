@@ -121,6 +121,15 @@
       "tags": [
         "sobre"
       ]
+    },
+    {
+      "person": "Charlie",
+      "phrase": "Ça sent le shonen",
+      "date": "2026-12-27T16:00",
+      "tags": [
+        "sobre",
+        "serieux"
+      ]
     }
   ]
 }
