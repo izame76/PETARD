@@ -38,7 +38,7 @@ sortBtn.addEventListener("click", () => {
 // Liste des personnes enregistrée sur l'appareil
 let personnes = JSON.parse(
     localStorage.getItem("personnes") ||
-    '["Charlie","Esteban","Anaīs","Adrian","Lily","Stella"]'
+    '["Charlie","Esteban","Anaïs","Adrian","Lily","Stella"]'
 );
 
 // Emojis personnalisés des dossiers
