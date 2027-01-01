@@ -789,6 +789,14 @@
         "sous k",
         "arraché"
       ]
+    },
+    {
+      "person": "Charlie",
+      "phrase": "Trip Advisor",
+      "date": "2026-10-22T22:00",
+      "tags": [
+        "def"
+      ]
     }
   ]
 }
