@@ -830,6 +830,14 @@
         "nuit blanche",
         "serieux"
       ]
+    },
+    {
+      "person": "Charlie",
+      "phrase": "Des toasts de pied ?",
+      "date": "2027-01-01T02:26",
+      "tags": [
+        "def"
+      ]
     }
   ]
 }
