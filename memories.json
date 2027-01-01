@@ -808,6 +808,16 @@
         "arraché",
         "étoile dans les yeux"
       ]
+    },
+    {
+      "person": "Charlie",
+      "phrase": "Ça a un goût de café",
+      "date": "2026-10-23T05:00",
+      "tags": [
+        "def",
+        "sous k",
+        "arraché"
+      ]
     }
   ]
 }
