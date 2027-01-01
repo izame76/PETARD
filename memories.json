@@ -863,6 +863,15 @@
       "tags": [
         "def"
       ]
+    },
+    {
+      "person": "Charlie",
+      "phrase": "Je ferme les yeux et je vois des traces de k partout",
+      "date": "2026-10-23T04:40",
+      "tags": [
+        "def",
+        "sous k"
+      ]
     }
   ]
 }
